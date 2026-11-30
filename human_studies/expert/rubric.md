@@ -1,6 +1,6 @@
 # Expert study: rubric
 
-Three annotators rated each of the 800 images (400 SDXL, 400 SD3.5-Medium) on the two scales below, one image at a time with its prompt.
+Eleven annotators together rated the 800 images (400 SDXL, 400 SD3.5-Medium), three ratings per image, on the two scales below, one image at a time with its prompt.
 
 Your Task: You will be shown a text prompt and an AI-generated image. You must evaluate the image on two independent scales: Prompt Alignment (Did it follow the instructions?) and Image Quality (Does it look like a good, structurally sound image?).
 Please grade these strictly independently. An image can be a beautiful, flawless 5/5 for Quality, but a 1/5 for Alignment if it drew the wrong thing or lacks global coherence.

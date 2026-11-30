@@ -5,7 +5,7 @@ Two sets of human judgements of generated images, used in Sec. 4.3 and 4.4 of th
 | Folder | Study | What it holds |
 |---|---|---|
 | `crowd/` | Crowd study (Prolific), App. E | 14,400 image ratings and 1,440 top-three choices on ten-seed pools of four models, the 4,800 rated images, the rubric shown to participants |
-| `expert/` | Expert study, Sec. 4.4 and App. F | Ratings by three annotators of 800 images (400 SDXL, 400 SD3.5-Medium), the images, the rubric |
+| `expert/` | Expert study, Sec. 4.4 and App. F | Ratings by eleven annotators (three per image) of 800 images (400 SDXL, 400 SD3.5-Medium), the images, the rubric |
 
 Images are included at 320 × 320 px (JPEG) to fit the size limit. The full-size images can be regenerated from each row's model, prompt and seed with `code/liveseed/seed_harness.py`, using the settings below.
 
@@ -34,10 +34,10 @@ Judgements of images generated from the same prompt with different random seeds,
 - **Pay:** £2.40 for a session advertised at 10 minutes. The median session took 14.0 minutes, about £10.30 per hour.
 - **Task:** 42 images one at a time (four prompts × ten seeds, plus two check images), each shown with its prompt and both rubrics on screen. Then four choice pages, each showing the ten images of a prompt not rated in the first part.
 - **Quality control:** two check images per session, each a scrambled copy of an image of the same prompt, whose image quality must be rated 1–2.
-  - One failed check, or 90% or more identical ratings, excluded the session; it was still paid.
+  - One failed check, or 90% or more identical ratings, excluded the session; it was paid if its data were received complete (including sessions returned or timed out on Prolific) and not paid otherwise.
   - Two failed checks, three low-effort sessions with identical ratings and two sessions with no data were rejected.
   - The quality-control script (`code/human_study/scripts/03_qc_and_payment.py`) also excludes a session shorter than 300 s or with more than 30% of its images reported as not loading; no session met either rule.
-  - Excluded sessions were replaced, so every grid has three raters who passed. That gives 360 raters in all; 34 sessions were paid and excluded, and 15 were rejected.
+  - Excluded sessions were replaced, so every grid has three raters who passed: the 360 retained raters, three for each of the 120 batches of four grids, none in more than one batch. Of the 408 participants who submitted ratings, 34 were excluded (one failed check, 90% or more identical ratings, or an unfinished session), 12 failed both checks and two passed but were surplus. We rejected 15 submissions on Prolific: ten for failing both checks, three of the 34 for low effort and two with no data.
 - **Consent:** participants gave informed consent on the study page, including to the public release of their anonymised ratings. The task page and its consent text are in `code/human_study/web/`.
 
 **Anonymisation**
@@ -54,11 +54,11 @@ Judgements of images generated from the same prompt with different random seeds,
 
 ## Expert study (`expert/`)
 
-Three annotators rated each of 800 images on the same two 1–5 scales, one image at a time with its prompt (`rubric.md`). The images are 400 prompts (200 T2I-CompBench, 200 TIFA), each generated once by SDXL (base 1.0) and once by SD3.5-Medium, with seed 123456, 30 steps, guidance 7.0 and 1024 × 1024.
+Eleven annotators, all STEM PhD students fluent in English, together rated 800 images over three passes (three ratings per image) on the same two 1–5 scales, one image at a time with its prompt (`rubric.md`). They were instructed in person on the rubric and shown a selection of examples before rating, then rated their randomly ordered images in their own time; one of the authors checked their ratings by hand. The images are 400 prompts (200 T2I-CompBench, 200 TIFA), each generated once by SDXL (base 1.0) and once by SD3.5-Medium, with seed 123456, 30 steps, guidance 7.0 and 1024 × 1024.
 
 | File | Rows | Columns |
 |---|---|---|
-| `expert_ratings.csv` | 2,400 (800 images × 3 annotators) | `model`, `dataset`, `prompt_id`, `prompt`, `category`, `seed`, `guidance`, `steps`, `file`, `annotator` (A1–A3), `image_quality`, `prompt_alignment` |
+| `expert_ratings.csv` | 2,400 (800 images × 3 ratings) | `model`, `dataset`, `prompt_id`, `prompt`, `category`, `seed`, `guidance`, `steps`, `file`, `annotator` (A1–A3), `image_quality`, `prompt_alignment` |
 | `expert_means_as_analysed.csv` | 400 prompts | the per-image means the paper's analyses read, one row per prompt with both models' columns (the layout `code/liveseed/fit_trajectory_metric.py` reads) |
 | `images/sdxl/`, `images/sd35m/` | 400 each | the rated images, 320 px, named `<dataset>_<prompt_id>.jpg` |
 
