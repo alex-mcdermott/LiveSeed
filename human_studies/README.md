@@ -54,13 +54,15 @@ Judgements of images generated from the same prompt with different random seeds,
 
 ## Expert study (`expert/`)
 
-Eleven annotators, all STEM PhD students fluent in English, together rated 800 images over three passes (three ratings per image) on the same two 1–5 scales, one image at a time with its prompt (`rubric.md`). They were instructed in person on the rubric and shown a selection of examples before rating, then rated their randomly ordered images in their own time; one of the authors checked their ratings by hand. The images are 400 prompts (200 T2I-CompBench, 200 TIFA), each generated once by SDXL (base 1.0) and once by SD3.5-Medium, with seed 123456, 30 steps, guidance 7.0 and 1024 × 1024.
+Eleven annotators, all STEM PhD students fluent in English, rated 800 images on the same two 1–5 scales, one image at a time with its prompt (`rubric.md`). They were instructed in person on the rubric and shown a selection of examples before rating, then rated their randomly ordered images in their own time; one of the authors checked their ratings by hand. The images are 400 prompts (200 T2I-CompBench, 200 TIFA), each generated once by SDXL (base 1.0) and once by SD3.5-Medium, with seed 123456, 30 steps, guidance 7.0 and 1024 × 1024.
 
 | File | Rows | Columns |
 |---|---|---|
-| `expert_ratings.csv` | 2,400 (800 images × 3 ratings) | `model`, `dataset`, `prompt_id`, `prompt`, `category`, `seed`, `guidance`, `steps`, `file`, `annotator` (A1–A3), `image_quality`, `prompt_alignment` |
+| `expert_ratings.csv` | 2,400 (800 images × 3 ratings) | `model`, `dataset`, `prompt_id`, `prompt`, `category`, `seed`, `guidance`, `steps`, `file`, `annotator` (the rating pass, A1–A3, not a person), `image_quality`, `prompt_alignment` |
 | `expert_means_as_analysed.csv` | 400 prompts | the per-image means the paper's analyses read, one row per prompt with both models' columns (the layout `code/liveseed/fit_trajectory_metric.py` reads) |
 | `images/sdxl/`, `images/sd35m/` | 400 each | the rated images, 320 px, named `<dataset>_<prompt_id>.jpg` |
+
+Each annotator was given a random set of the prompts, and every image was rated in three passes (A1–A3) by different annotators. Each pass combines ratings from several annotators; which annotator gave which rating is not recorded.
 
 The two files agree on all 1,600 image × rubric means.
 
